@@ -1,0 +1,152 @@
+<resources>
+    <string name="app_name">Neema\'s Gift</string>
+
+    <!-- Start / Auth Curtain -->
+    <string name="auth_title">A Christmas visit for Neema</string>
+    <string name="auth_subtitle">Sign in with Google to open your surprise and join the shared wishes wall.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_error_missing_config">Google Sign-In configuration is missing. Please try again later.</string>
+    <string name="auth_error_no_activity">Unable to launch Google Sign-In right now.</string>
+    <string name="auth_error_unexpected">Unexpected sign-in credential received.</string>
+    <string name="auth_error_generic">Sign in failed. Please try again.</string>
+
+    <!-- Start Surprise Button -->
+    <string name="start_surprise_cta">Neema, open your surprise 🎁</string>
+
+    <!-- Scene Messages -->
+    <string name="msg_deliver_title">Ho Ho Ho! Merry Christmas, Neema! 🎅</string>
+    <string name="msg_deliver_sub">Tap the glowing gift</string>
+    <string name="msg_wave">Santa says hello, Neema 👋</string>
+    <string name="msg_dance">Christmas dance! 🎶</string>
+    <string name="msg_sit">Santa is resting by the tree</string>
+    <string name="msg_fly">Look up, Neema! 🛷</string>
+    <string name="msg_finale_title">Ho Ho Ho! Merry Christmas, My Dearest Neema! ❤️</string>
+    <string name="msg_finale_sub">May your Christmas be magical and your 2027 be filled with love, happiness and beautiful memories.</string>
+
+    <!-- Control Bar -->
+    <string name="nav_card">Neema\'s card</string>
+    <string name="nav_wishes">Wishes</string>
+    <string name="nav_send_gift">Send a gift</string>
+    <string name="nav_gifts">Gifts</string>
+    <string name="nav_intro">Replay entrance</string>
+    <string name="nav_wave">Wave</string>
+    <string name="nav_dance">Dance</string>
+    <string name="nav_kiss">Flying kiss</string>
+    <string name="nav_deliver">Another gift</string>
+    <string name="nav_sit">Sit by tree</string>
+    <string name="nav_stroll">Walk</string>
+    <string name="nav_fly">Sleigh ride</string>
+    <string name="nav_finale">Finale</string>
+    <string name="nav_anim_on">Animation: on</string>
+    <string name="nav_anim_off">Animation: off</string>
+    <string name="nav_sound_on">Sound: on</string>
+    <string name="nav_sound_off">Sound: off</string>
+    <string name="nav_sign_out">Sign out</string>
+
+    <!-- Send Gift & Gifts Wall -->
+    <string name="send_gift_heading">Send a gift for Neema</string>
+    <string name="send_gift_from_hint">Your name</string>
+    <string name="send_gift_title_hint">Gift title</string>
+    <string name="send_gift_message_hint">Write a bunch of heartfelt words for Neema…</string>
+    <string name="send_gift_style_label">Choose wrapping</string>
+    <string name="send_gift_wrap_cta">Wrap &amp; send gift 🎁</string>
+    <string name="send_gift_validation">Add your name, a gift title, and your words first.</string>
+    <string name="send_gift_sent">Your gift is wrapped and delivered! 🎁</string>
+    <string name="send_gift_error">Couldn\'t send your gift right now. Please try again.</string>
+    <string name="gifts_heading">Gifts for Neema</string>
+    <string name="gifts_loading">Loading gifts…</string>
+    <string name="gifts_empty">No gifts yet. Wrap the first surprise!</string>
+    <string name="gifts_open_cta">Open gift</string>
+    <string name="gifts_from_fmt">From %1$s</string>
+    <string name="gifts_words_fmt">%1$d words</string>
+    <string name="gifts_banner_sent_title">A new gift arrived for Neema! 🎁</string>
+    <string name="gifts_banner_sent_sub">Tap Gifts to unwrap the words inside</string>
+    <string name="style_crimson">Crimson</string>
+    <string name="style_gold">Gold</string>
+    <string name="style_emerald">Emerald</string>
+    <string name="style_rose">Rose</string>
+    <string name="cd_like_button">Send a heart like</string>
+    <string name="cd_gift_style">Gift wrap style %1$s</string>
+
+    <!-- Card Canvas Label -->
+    <string name="canvas_card_title">For Neema</string>
+
+    <!-- Love Letter Overlay -->
+    <string name="letter_body">My Dearest Neema,\n\nSanta asked what I wanted this Christmas. I told him: to see you smile.\n\nYou make ordinary days feel like a celebration. Thank you for your kindness, your laughter, and for being you.\n\nMerry Christmas, my love.\n\nYours always,\nAljumahtz ❤️</string>
+    <string name="letter_fly_home">Watch Santa fly home</string>
+
+    <!-- Card Overlay -->
+    <string name="card_heading">For my Neema</string>
+    <string name="card_body">Neema, my love,\n\nThis Christmas I wish you a heart full of peace, days full of laughter, and a 2027 that gives you everything you have been hoping for.\n\nYou are my favourite gift, today and every day.\n\nWith all my love,\nAljumahtz ❤️</string>
+    <string name="card_to_wish">Leave a wish</string>
+
+    <!-- Study Inspiration -->
+    <string name="nav_study">Study inspiration</string>
+    <string name="study_heading">For Your Studies, Neema</string>
+    <string name="study_subtitle">All the very best ✨</string>
+    <string name="study_message">Every late night, every page you read, and every small step you take is building a future worthy of your bright mind.\n\nBelieve in how capable, resilient, and brilliant you are. Whenever things feel heavy, pause, breathe, and remember how far you have already come.\n\nWishing you sharp focus, peaceful energy, and all the very best in your studies and exams.\n\nYou\'ve got this — and I\'m cheering for you every step of the way! 📚✨\n\nWith love &amp; pride,\nAljumahtz ❤️</string>
+    <string name="study_banner_title">All the best in your studies, Neema! 📚✨</string>
+    <string name="study_banner_sub">You\'ve got this — keep shining bright</string>
+    <string name="study_cheer_cta">Cheer her on ✨</string>
+
+    <!-- Wishes Wall -->
+    <string name="wishes_heading">Wishes for Neema</string>
+    <string name="wishes_name_hint">Your name</string>
+    <string name="wishes_message_hint">Your Christmas wish or comment</string>
+    <string name="wishes_send">Send wish</string>
+    <string name="wishes_sending">Sending…</string>
+    <string name="wishes_update">Save wish</string>
+    <string name="wishes_cancel_edit">Cancel edit</string>
+    <string name="wishes_loading">Loading wishes…</string>
+    <string name="wishes_empty">No wishes yet. Be the first.</string>
+    <string name="wishes_saved">Your wish is on the wall ❤️</string>
+    <string name="wishes_updated">Your wish has been updated ❤️</string>
+    <string name="wishes_deleted">Wish removed.</string>
+    <string name="wishes_validation">Add your name and a wish first.</string>
+    <string name="wishes_error_save">Your wish wasn\'t saved. Please check your connection and try again.</string>
+    <string name="wishes_error_delete">Couldn\'t remove that wish. Please try again.</string>
+    <string name="wishes_edit_cd">Edit wish</string>
+    <string name="wishes_delete_cd">Delete wish</string>
+    <string name="action_close">Close</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_scene">Animated snowy Christmas night scene with Santa, tree, glowing gift, Neema portrait, and card</string>
+    <string name="cd_sign_out">Sign out of Google account</string>
+    <string name="cd_google_icon">Google sign-in</string>
+    <string name="cd_empty_wishes">No wishes yet</string>
+    <string name="cd_sound">Toggle sound effects</string>
+    <string name="cd_animation">Toggle animation</string>
+    <string name="cd_neema_photo">Original photograph of Neema</string>
+    <string name="cd_music_toggle">Play or pause Christmas music</string>
+    <string name="cd_voice_replay">Replay Santa\'s voice</string>
+    <string name="cd_fullscreen_toggle">Toggle full-screen mode</string>
+    <string name="cd_restart_movie">Restart animation</string>
+
+    <!-- Cinematic Gift & Photo Reveal -->
+    <string name="open_special_gift_cta">OPEN YOUR SPECIAL GIFT 🎁</string>
+    <string name="gift_tag_text">To My Dear Neema ❤️\n\nMerry Christmas and a Happy New Year!\n\nWith love,\nSanta Claus 🎅</string>
+    <string name="gift_photo_tap_hint">Tap the photo to expand full screen ✨</string>
+    <string name="gift_expand_photo_cta">View full photo</string>
+    <string name="gift_read_letter_cta">Read love letter 💌</string>
+    <string name="photo_reveal_message">Dear Neema ❤️,\n\nThis Christmas, Santa has brought you a very special gift.\n\nMay your days be filled with happiness, your heart with peace, and your New Year with endless blessings.\n\nYou are special, and you deserve beautiful moments.\n\nMerry Christmas and a Wonderful New Year!\n\nWith love,\nSanta Claus 🎅🎁❤️</string>
+    <string name="photo_reveal_replay_voice">Replay Santa\'s voice</string>
+    <string name="photo_reveal_replay_gift">Replay gift</string>
+
+    <!-- Santa Voice Lines -->
+    <string name="santa_voice_arrive">Ho! Ho! Ho! Merry Christmas, Neema!</string>
+    <string name="santa_voice_present">Neema, I have something very special for you this Christmas!</string>
+    <string name="santa_voice_opened">Merry Christmas, Neema! May your New Year be filled with happiness and beautiful memories!</string>
+    <string name="msg_present_title">A special gift for you, Neema! 🎁</string>
+    <string name="msg_present_sub">Neema, I have something very special for you this Christmas!</string>
+    <string name="msg_ornament_tap">Twinkle chime! ✨</string>
+    <string name="msg_snowflake_tap">Snowflake sparkle! ❄️</string>
+    <string name="msg_under_tree_present">Merry Christmas, Neema! Another tiny surprise under the tree 🎁</string>
+    <string name="nav_music_play">Music: play</string>
+    <string name="nav_music_pause">Music: pause</string>
+    <string name="nav_voice_replay">Santa voice</string>
+    <string name="nav_restart">Restart</string>
+    <string name="nav_photo">Neema\'s photo</string>
+    <string name="nav_fullscreen_enter">Full screen</string>
+    <string name="nav_fullscreen_exit">Exit full screen</string>
+</resources>

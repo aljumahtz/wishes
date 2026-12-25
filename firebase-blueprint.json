@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Wish": {
+      "title": "Wish",
+      "description": "A Christmas wish or comment left for Neema on the shared public wishes wall.",
+      "type": "object",
+      "properties": {
+        "authorName": {
+          "type": "string",
+          "description": "Display name entered by the wish author (1 to 40 characters)."
+        },
+        "message": {
+          "type": "string",
+          "description": "Christmas wish or comment text for Neema (1 to 300 characters)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Visibility marker for the shared Christmas wishes wall."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total heart likes on the wish (starts at 0, increments by 1)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["authorName", "message", "visibility", "createdAt", "updatedAt"]
+    },
+    "Gift": {
+      "title": "Gift",
+      "description": "A wrapped virtual Christmas gift containing a longer message for Neema.",
+      "type": "object",
+      "properties": {
+        "senderName": {
+          "type": "string",
+          "description": "Name of the sender (1 to 40 characters)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Gift label/title (1 to 60 characters)."
+        },
+        "message": {
+          "type": "string",
+          "description": "Heartfelt message inside the gift box (1 to 1000 characters)."
+        },
+        "giftStyle": {
+          "type": "string",
+          "enum": ["crimson", "gold", "emerald", "rose"],
+          "description": "Wrapping style and color scheme of the gift box."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total heart likes on the gift (starts at 0, increments by 1)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Visibility marker for the shared Christmas gifts wall."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["senderName", "title", "message", "giftStyle", "likesCount", "visibility", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/wishes/{wishId}": {
+      "schema": { "$ref": "#/entities/Wish" },
+      "description": "Public Christmas wishes wall with append-only comments and +1 like counter updates."
+    },
+    "/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/Gift" },
+      "description": "Public Christmas gifts wall supporting wrapped multi-word letters and +1 like counter updates."
+    }
+  }
+}

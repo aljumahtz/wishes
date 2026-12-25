@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidWish(data) {
+      return data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 40 &&
+             data.message is string && data.message.size() >= 1 && data.message.size() <= 300 &&
+             data.visibility is string && data.visibility == 'public' &&
+             (!('likesCount' in data) || (data.likesCount is int && data.likesCount >= 0)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidGift(data) {
+      return data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 40 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 60 &&
+             data.message is string && data.message.size() >= 1 && data.message.size() <= 1000 &&
+             data.giftStyle is string && data.giftStyle in ['crimson', 'gold', 'emerald', 'rose'] &&
+             data.likesCount is int && data.likesCount >= 0 &&
+             data.visibility is string && data.visibility == 'public' &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isSingleLikeIncrement(prev, next) {
+      return next.likesCount is int &&
+             (
+               (!('likesCount' in prev) && next.likesCount == 1) ||
+               (prev.likesCount is int && next.likesCount == prev.likesCount + 1)
+             );
+    }
+
+    match /wishes/{wishId} {
+      allow get: if isValidId(wishId) && existing().visibility == 'public';
+      allow list: if resource.data.visibility == 'public';
+
+      allow create: if isValidId(wishId) &&
+                       incoming().keys().hasAll(['authorName', 'message', 'visibility', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['authorName', 'message', 'visibility', 'likesCount', 'createdAt', 'updatedAt']) &&
+                       (!('likesCount' in incoming()) || incoming().likesCount == 0) &&
+                       isValidWish(incoming());
+
+      // Allow only +1 heart like increments; wish content remains immutable
+      allow update: if isValidWish(incoming()) &&
+                       isValidId(wishId) &&
+                       existing().visibility == 'public' &&
+                       incoming().authorName == existing().authorName &&
+                       incoming().message == existing().message &&
+                       incoming().visibility == existing().visibility &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
+                       isSingleLikeIncrement(existing(), incoming());
+
+      allow delete: if false;
+    }
+
+    match /gifts/{giftId} {
+      allow get: if isValidId(giftId) && existing().visibility == 'public';
+      allow list: if resource.data.visibility == 'public';
+
+      allow create: if isValidId(giftId) &&
+                       incoming().keys().hasAll(['senderName', 'title', 'message', 'giftStyle', 'likesCount', 'visibility', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['senderName', 'title', 'message', 'giftStyle', 'likesCount', 'visibility', 'createdAt', 'updatedAt']) &&
+                       incoming().likesCount == 0 &&
+                       isValidGift(incoming());
+
+      // Allow only +1 heart like increments; gift content remains immutable
+      allow update: if isValidGift(incoming()) &&
+                       isValidId(giftId) &&
+                       existing().visibility == 'public' &&
+                       incoming().senderName == existing().senderName &&
+                       incoming().title == existing().title &&
+                       incoming().message == existing().message &&
+                       incoming().giftStyle == existing().giftStyle &&
+                       incoming().visibility == existing().visibility &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
+                       isSingleLikeIncrement(existing(), incoming());
+
+      allow delete: if false;
+    }
+  }
+}

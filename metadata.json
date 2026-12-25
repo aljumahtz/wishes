@@ -1,0 +1,6 @@
+{
+  "name": "Neema's Gift",
+  "description": "An animated Christmas greeting card for Neema with Santa, a reindeer sleigh ride, glowing gift letter, clickable card, fireworks, and a shared wishes wall.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
